@@ -35,6 +35,7 @@ def _format_kartu(kartu, ekstra=None):
         "kanan": kartu[1],
         "nilai": (kartu[0], kartu[1]),
         "gambar": f"game/card/{min(kartu[0], kartu[1])}_{max(kartu[0], kartu[1])}.png",
+        "file": f"{min(kartu[0], kartu[1])}_{max(kartu[0], kartu[1])}.png",
         "terbalik": kartu[0] > kartu[1],
         "balak": kartu[0] == kartu[1],
     }
