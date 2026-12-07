@@ -4,3 +4,6 @@ db.sqlite3
 __pycache__/
 *.pyc
 *.pyo
+config/__pycache__
+game/__pycache__
+game/logic/__pycache__
