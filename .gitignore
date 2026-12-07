@@ -6,3 +6,4 @@
 /config/__pycache__
 /game/logic/__pycache__
 /game/logic/__pycache__
+*.pyc
