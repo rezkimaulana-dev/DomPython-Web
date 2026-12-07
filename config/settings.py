@@ -14,7 +14,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = "..."   # JANGAN ditimpa, pertahankan yang dibuat Django di file kalian
+SECRET_KEY = "django-insecure-_(12o=a#9=xv3iq*x*6*_8@&ze#!640ql83kn8v^%i5r9=v*+%"
 DEBUG = True
 ALLOWED_HOSTS = []
 
