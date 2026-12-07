@@ -1,0 +1,33 @@
+<section class="lawan-panel" aria-label="Informasi Lawan dan Riwayat Langkah">
+  <div class="giliran-indikator" role="status" aria-live="polite">
+    <span class="giliran-label">Giliran Aktif:</span>
+    <strong class="giliran-nilai">{{ giliran }}</strong>
+  </div>
+
+  <div class="daftar-cpu">
+    {% for cpu in cpu_list %}
+    <article class="cpu-kartu-box{% if giliran == cpu.nama %} giliran-aktif{% endif %}">
+      <div class="cpu-header">
+        <span class="cpu-nama">{{ cpu.nama }}</span>
+        <span class="cpu-jumlah">{{ cpu.jumlah_kartu }} kartu</span>
+      </div>
+      <div class="cpu-kartu-belakang" aria-hidden="true">
+        {% for _ in cpu.kartu_belakang %}
+        <span class="kartu-belakang-mini"></span>
+        {% endfor %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="riwayat-panel" aria-label="Riwayat Langkah Terakhir">
+    <h2 class="riwayat-judul">Langkah Terakhir</h2>
+    <ul class="riwayat-list">
+      {% for langkah in riwayat %}
+      <li class="riwayat-item">{{ langkah }}</li>
+      {% empty %}
+      <li class="riwayat-kosong">Belum ada langkah.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
