@@ -1,0 +1,23 @@
+{% load static %}
+
+<section class="papan-permainan" aria-label="Papan Permainan">
+  {% if papan_kartu %}
+  <div class="ujung-papan">
+    <span class="ujung-kiri">KIRI: {{ kiri }}</span>
+    <span class="ujung-kanan">KANAN: {{ kanan }}</span>
+  </div>
+
+  <div class="daftar-kartu-papan">
+    {% for item in papan_kartu %}
+    <img
+      src="{% if item.file %}{% static 'game/card/'|add:item.file %}{% else %}{% static item.gambar %}{% endif %}"
+      alt="Kartu {{ item.kiri }}|{{ item.kanan }}"
+      width="50"
+      class="kartu-papan-img{% if item.terbalik %} terbalik{% endif %}{% if item.balak %} balak{% endif %}"
+    >
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="papan-kosong">Papan kosong - mainkan kartu pertama</p>
+  {% endif %}
+</section>
