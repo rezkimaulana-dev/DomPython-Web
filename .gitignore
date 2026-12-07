@@ -1,9 +1,6 @@
-/.vscode
-/.venv
-/config/__pycache__
-/game/logic/__pycache__
-/config/__pycache__
-/config/__pycache__
-/game/logic/__pycache__
-/game/logic/__pycache__
+.venv/
+.vscode/
+db.sqlite3
+__pycache__/
 *.pyc
+*.pyo
