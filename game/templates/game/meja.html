@@ -1,11 +1,32 @@
+{% load static %}
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>DomPython - Meja Domino</title>
   </head>
   <body>
-    <h1>{{ game }}</h1>
+    <header>
+      <h1>DomPython - Meja Domino</h1>
+      <form method="post" action="{% url 'game_baru' %}">
+        {% csrf_token %}
+        <button type="submit">Game Baru</button>
+      </form>
+    </header>
+
+    {% if pesan %}
+      <p role="alert">{{ pesan }}</p>
+    {% endif %}
+
+    <main>
+      {% include "game/partials/lawan.html" %}
+      {% include "game/partials/papan.html" %}
+      {% include "game/partials/tangan.html" %}
+
+      {% if selesai %}
+        {% include "game/partials/hasil.html" %}
+      {% endif %}
+    </main>
   </body>
 </html>
