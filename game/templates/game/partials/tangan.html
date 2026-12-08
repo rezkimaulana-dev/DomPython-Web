@@ -1,8 +1,9 @@
 {% load static %}
+<link rel="stylesheet" href="{% static 'game/css/tangan.css' %}">
 
-<section class="tangan-player" aria-label="Kartu di Tangan Pemain">
+<section class="tangan-player tangan-panel" aria-label="Kartu di Tangan Pemain">
   {% if pilih_sisi_indeks is not none %}
-  <div class="pilih-sisi-panel" role="region" aria-label="Pilih Sisi Pemasangan">
+  <div class="pilih-sisi-panel pilih-sisi-box" role="region" aria-label="Pilih Sisi Pemasangan">
     <p class="pilih-sisi-judul">Pilih sisi untuk memasang kartu:</p>
     <div class="pilih-sisi-aksi">
       <form method="post" action="{% url 'main_kartu' %}" class="pilih-sisi-form">
@@ -44,7 +45,7 @@
 
   {% if not bisa_jalan and not selesai %}
   <div class="pass-panel">
-    <form method="post" action="{% url 'pass_giliran' %}" class="pass-form">
+    <form method="post" action="{% url 'pass_giliran' %}" class="pass-form form-pass">
       {% csrf_token %}
       <button type="submit" class="btn-pass">PASS</button>
     </form>
