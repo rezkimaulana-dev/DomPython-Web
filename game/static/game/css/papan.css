@@ -1,0 +1,111 @@
+/* Papan permainan di dalam meja oval */
+.papan-permainan {
+  width: 100%;
+  text-align: center;
+}
+
+.ujung-papan {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+  margin-bottom: 0.85rem;
+  font-weight: 700;
+  color: #fde68a;
+}
+
+.ujung-kiri,
+.ujung-kanan {
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 230, 138, 0.32);
+  background-color: rgba(0, 0, 0, 0.32);
+  font-size: 0.88rem;
+}
+
+.daftar-kartu-papan {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  row-gap: 0.5rem;
+}
+
+.kartu-papan-img {
+  width: 42px;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Kartu non-balak rebahan horizontal, balak berdiri vertikal */
+.kartu-papan-img:not(.balak) {
+  transform: rotate(-90deg);
+  margin: 0 20px;
+}
+
+.kartu-papan-img.terbalik:not(.balak) {
+  transform: rotate(90deg);
+}
+
+.kartu-papan-img.balak {
+  transform: none;
+  margin: 0 3px;
+}
+
+.papan-kosong {
+  margin: 0;
+  padding: 1.5rem 0.75rem;
+  font-size: 0.96rem;
+  font-style: italic;
+  color: rgba(253, 230, 138, 0.88);
+}
+
+@media (max-width: 640px) {
+  .ujung-papan {
+    gap: 0.45rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .ujung-kiri,
+  .ujung-kanan {
+    padding: 0.16rem 0.55rem;
+    font-size: 0.78rem;
+  }
+
+  .daftar-kartu-papan {
+    gap: 0.25rem;
+    row-gap: 0.35rem;
+  }
+
+  .kartu-papan-img {
+    width: 30px;
+    border-radius: 3px;
+  }
+
+  .kartu-papan-img:not(.balak) {
+    margin: 0 15px;
+  }
+
+  .kartu-papan-img.balak {
+    margin: 0 2px;
+  }
+
+  .papan-kosong {
+    padding: 1rem 0.5rem;
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .kartu-papan-img {
+    width: 26px;
+  }
+
+  .kartu-papan-img:not(.balak) {
+    margin: 0 13px;
+  }
+}

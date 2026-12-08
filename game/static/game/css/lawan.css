@@ -1,0 +1,189 @@
+/* Area lawan di atas meja & riwayat langkah */
+.lawan-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.giliran-indikator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid rgba(253, 230, 138, 0.38);
+  border-radius: 999px;
+  background-color: rgba(0, 0, 0, 0.38);
+  font-size: 0.88rem;
+}
+
+.giliran-label {
+  color: rgba(248, 245, 240, 0.85);
+}
+
+.giliran-nilai {
+  color: #fde68a;
+}
+
+.daftar-cpu {
+  width: 100%;
+  max-width: 820px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.cpu-kartu-box {
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  background-color: rgba(0, 0, 0, 0.35);
+  font-size: 0.88rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cpu-kartu-box.giliran-aktif {
+  border-color: #fbbf24;
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.32);
+}
+
+.cpu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.cpu-nama {
+  font-weight: 700;
+  color: #fde68a;
+}
+
+.cpu-jumlah {
+  font-size: 0.78rem;
+  color: rgba(248, 245, 240, 0.8);
+  white-space: nowrap;
+}
+
+.cpu-kartu-belakang {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  min-height: 20px;
+}
+
+.kartu-belakang-mini {
+  display: inline-block;
+  width: 12px;
+  height: 20px;
+  border-radius: 2px;
+  border: 1px solid rgba(253, 230, 138, 0.55);
+  background: linear-gradient(145deg, #f5f0e6 0%, #d6cbb5 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.riwayat-panel {
+  width: 100%;
+  max-width: 820px;
+  font-size: 0.82rem;
+  opacity: 0.92;
+  text-align: center;
+}
+
+.riwayat-judul {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  color: rgba(253, 230, 138, 0.9);
+}
+
+.riwayat-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.riwayat-item,
+.riwayat-kosong {
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background-color: rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.riwayat-kosong {
+  font-style: italic;
+  color: rgba(248, 245, 240, 0.75);
+}
+
+@media (max-width: 640px) {
+  .lawan-panel {
+    gap: 0.45rem;
+  }
+
+  .giliran-indikator {
+    padding: 0.22rem 0.7rem;
+    font-size: 0.8rem;
+  }
+
+  .daftar-cpu {
+    gap: 0.4rem;
+  }
+
+  .cpu-kartu-box {
+    padding: 0.4rem 0.45rem;
+    border-radius: 8px;
+    font-size: 0.78rem;
+  }
+
+  .cpu-header {
+    gap: 0.25rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .cpu-jumlah {
+    font-size: 0.7rem;
+  }
+
+  .cpu-kartu-belakang {
+    gap: 2px;
+    min-height: 14px;
+  }
+
+  .kartu-belakang-mini {
+    width: 8px;
+    height: 14px;
+  }
+
+  .riwayat-panel {
+    font-size: 0.74rem;
+  }
+
+  .riwayat-judul {
+    font-size: 0.78rem;
+  }
+
+  .riwayat-list {
+    gap: 0.3rem;
+  }
+
+  .riwayat-item,
+  .riwayat-kosong {
+    padding: 0.14rem 0.45rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .cpu-header {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+  }
+}

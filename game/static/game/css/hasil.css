@@ -1,0 +1,109 @@
+/* Panel hasil akhir permainan */
+.hasil-permainan {
+  width: 100%;
+  max-width: 520px;
+  padding: 1.25rem;
+  border: 1px solid rgba(253, 230, 138, 0.45);
+  border-radius: 14px;
+  background-color: rgba(0, 0, 0, 0.65);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+.hasil-judul {
+  margin: 0 0 0.45rem;
+  font-size: 1.25rem;
+  color: #fde68a;
+}
+
+.hasil-pemenang {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+}
+
+.hasil-seri {
+  color: #fbbf24;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.hasil-skor h3 {
+  margin: 0 0 0.55rem;
+  font-size: 0.92rem;
+  color: rgba(248, 245, 240, 0.85);
+}
+
+.hasil-daftar-poin {
+  list-style: none;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.hasil-poin-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.92rem;
+}
+
+.hasil-poin-item.is-pemenang {
+  background-color: rgba(251, 191, 36, 0.18);
+  border-color: #fbbf24;
+  color: #fde68a;
+  font-weight: 700;
+}
+
+.hasil-aksi {
+  margin: 0;
+}
+
+.btn-main-lagi {
+  padding: 0.6rem 1.5rem;
+  border: 1px solid rgba(253, 230, 138, 0.5);
+  border-radius: 999px;
+  background-color: #b45309;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-main-lagi:hover {
+  background-color: #92400e;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 640px) {
+  .hasil-permainan {
+    padding: 1rem 0.85rem;
+    border-radius: 12px;
+  }
+
+  .hasil-judul {
+    font-size: 1.1rem;
+  }
+
+  .hasil-pemenang {
+    font-size: 0.96rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .hasil-poin-item {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.85rem;
+  }
+
+  .btn-main-lagi {
+    width: 100%;
+    min-height: 42px;
+    font-size: 0.9rem;
+  }
+}
