@@ -1,3 +1,6 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'game/css/lawan.css' %}">
+
 <section class="lawan-panel" aria-label="Informasi Lawan dan Riwayat Langkah">
   <div class="giliran-indikator" role="status" aria-live="polite">
     <span class="giliran-label">Giliran Aktif:</span>
@@ -6,10 +9,18 @@
 
   <div class="daftar-cpu">
     {% for cpu in cpu_list %}
-    <article class="cpu-kartu-box{% if giliran == cpu.nama %} giliran-aktif{% endif %}">
+    <article
+      class="cpu-kartu-box cpu-{{ forloop.counter }}{% if giliran == cpu.nama %} giliran-aktif{% endif %}"
+      data-cpu="{{ cpu.nama }}"
+    >
       <div class="cpu-header">
-        <span class="cpu-nama">{{ cpu.nama }}</span>
-        <span class="cpu-jumlah">{{ cpu.jumlah_kartu }} kartu</span>
+        <span class="cpu-avatar" aria-hidden="true">
+          {% if cpu.nama == "CPU1" %}🦜{% elif cpu.nama == "CPU2" %}🐆{% else %}🐊{% endif %}
+        </span>
+        <div class="cpu-info">
+          <span class="cpu-nama">{{ cpu.nama }}</span>
+          <span class="cpu-jumlah">{{ cpu.jumlah_kartu }} kartu</span>
+        </div>
       </div>
       <div class="cpu-kartu-belakang" aria-hidden="true">
         {% for _ in cpu.kartu_belakang %}

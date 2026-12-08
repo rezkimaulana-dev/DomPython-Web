@@ -326,6 +326,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 
 /* Ornamen dedaunan halus di sudut meja tanpa mengganggu interaksi */
@@ -363,7 +364,7 @@ body {
   text-align: center;
 }
 
-.ujung-papan {
+.meja-oval .ujung-papan {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
@@ -389,7 +390,15 @@ body {
   font-style: italic;
 }
 
-.daftar-kartu-papan {
+.meja-oval .daftar-kartu-papan {
+  width: 100%;
+  max-width: 448px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 0.55rem 0.65rem;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px dashed rgba(134, 239, 172, 0.28);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -399,6 +408,14 @@ body {
   padding: 0.25rem 0;
 }
 
+.meja-oval .papan-kosong {
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.2);
+  color: #bbf7d0;
+}
+
+/* Ukuran & rotasi kartu di dalam papan persegi 1:1 */
 .kartu-papan-img {
   width: 30px;
   height: auto;
@@ -407,7 +424,6 @@ body {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 
-/* Kartu non-balak rebahan horizontal, balak berdiri vertikal */
 .kartu-papan-img:not(.balak) {
   transform: rotate(-90deg);
   margin: -10px 16px;

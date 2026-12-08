@@ -1,17 +1,20 @@
+{% load static %}
 {% if selesai or pemenang or poin %}
-<section class="hasil-permainan" aria-labelledby="hasil-judul">
+<link rel="stylesheet" href="{% static 'game/css/hasil.css' %}">
+<section class="hasil-permainan{% if not pemenang or pemenang|lower == 'seri!' or pemenang|lower == 'seri' %} hasil-seri{% elif pemenang|lower == 'player' %} hasil-menang{% else %} hasil-kalah{% endif %}" aria-labelledby="hasil-judul">
   <h2 id="hasil-judul" class="hasil-judul">Permainan Selesai</h2>
 
-  {% if pemenang|lower == "seri!" or pemenang|lower == "seri" %}
+  {% if not pemenang or pemenang|lower == "seri!" or pemenang|lower == "seri" %}
     <p class="hasil-pemenang hasil-seri">SERI!</p>
-  {% elif pemenang %}
-    <p class="hasil-pemenang">Pemenang: <strong>{{ pemenang }}</strong></p>
+  {% elif pemenang|lower == "player" %}
+    <p class="hasil-pemenang hasil-menang">Anda Menang! Pemenang: <strong>{{ pemenang }}</strong></p>
   {% else %}
-    <p class="hasil-pemenang hasil-seri">SERI!</p>
+    <p class="hasil-pemenang hasil-kalah">Anda Kalah! Pemenang: <strong>{{ pemenang }}</strong></p>
   {% endif %}
 
+  {% if poin %}
   <div class="hasil-skor">
-    <h3>Sisa Poin Pemain</h3>
+    <h3 class="hasil-skor-judul">Sisa Poin Pemain</h3>
     <ul class="hasil-daftar-poin">
       {% for nama, nilai in poin.items %}
         <li class="hasil-poin-item{% if nama == pemenang %} is-pemenang{% endif %}">
@@ -21,6 +24,7 @@
       {% endfor %}
     </ul>
   </div>
+  {% endif %}
 
   <form method="post" action="{% url 'game_baru' %}" class="hasil-aksi">
     {% csrf_token %}

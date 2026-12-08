@@ -1,0 +1,115 @@
+.papan-permainan {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ujung-papan {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.ujung-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.ujung-kiri {
+  border-color: #f59e0b;
+  color: #fef3c7;
+}
+
+.ujung-kanan {
+  border-color: #38bdf8;
+  color: #e0f2fe;
+}
+
+.ujung-angka {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ujung-kiri .ujung-angka {
+  background: #f59e0b;
+  color: #1c1917;
+}
+
+.ujung-kanan .ujung-angka {
+  background: #38bdf8;
+  color: #082f49;
+}
+
+.daftar-kartu-papan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  row-gap: 14px;
+  column-gap: 4px;
+  min-height: 96px;
+  padding: 12px 14px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+}
+
+.kartu-papan-img {
+  display: block;
+  flex-shrink: 0;
+  width: 34px;
+  height: 64px;
+  object-fit: contain;
+  transform: rotate(-90deg);
+  margin: 0 15px;
+  filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.35));
+  transition: transform 0.2s ease;
+  user-select: none;
+}
+
+.kartu-papan-img.terbalik {
+  transform: rotate(90deg);
+}
+
+.kartu-papan-img.balak {
+  transform: rotate(0deg);
+  margin: 0 2px;
+}
+
+.papan-kosong {
+  margin: 0;
+  padding: 28px 16px;
+  text-align: center;
+  color: #e2e8f0;
+  font-size: 1rem;
+  font-weight: 500;
+  background: rgba(0, 0, 0, 0.16);
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+}
