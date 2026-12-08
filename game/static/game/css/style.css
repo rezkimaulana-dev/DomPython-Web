@@ -658,3 +658,51 @@ body {
     margin: 0 2px;
   }
 }
+
+/* Pop up overlay modal hasil pertandingan */
+.hasil-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(3, 18, 9, 0.76);
+  backdrop-filter: blur(5px);
+  overflow-y: auto;
+  animation: hasilFadeIn 0.22s ease-out;
+}
+
+.hasil-modal-dialog {
+  width: 100%;
+  max-width: 540px;
+  margin: auto;
+  animation: hasilPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hasil-modal-dialog .hasil-permainan {
+  margin: 0;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+}
+
+@keyframes hasilFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hasilPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
