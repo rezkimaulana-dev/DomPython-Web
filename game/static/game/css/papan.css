@@ -1,0 +1,136 @@
+.papan-permainan {
+  background: linear-gradient(145deg, #145a32 0%, #0b3b21 100%);
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow:
+    inset 0 2px 14px rgba(0, 0, 0, 0.35),
+    0 8px 20px rgba(0, 0, 0, 0.18);
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ujung-papan {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.ujung-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.42);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.ujung-kiri {
+  border-color: #f59e0b;
+  color: #fef3c7;
+}
+
+.ujung-kanan {
+  border-color: #38bdf8;
+  color: #e0f2fe;
+}
+
+.ujung-angka {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ujung-kiri .ujung-angka {
+  background: #f59e0b;
+  color: #1c1917;
+}
+
+.ujung-kanan .ujung-angka {
+  background: #38bdf8;
+  color: #082f49;
+}
+
+.daftar-kartu-papan {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  justify-content: safe center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  min-height: 106px;
+  padding: 14px 16px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.35) rgba(0, 0, 0, 0.2);
+}
+
+.daftar-kartu-papan::-webkit-scrollbar {
+  height: 8px;
+}
+
+.daftar-kartu-papan::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 999px;
+}
+
+.daftar-kartu-papan::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+}
+
+.kartu-papan-img {
+  display: block;
+  flex-shrink: 0;
+  width: 42px;
+  height: 78px;
+  object-fit: contain;
+  transform: rotate(-90deg);
+  margin: 0 18px;
+  filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.35));
+  transition: transform 0.2s ease;
+  user-select: none;
+}
+
+.kartu-papan-img.terbalik {
+  transform: rotate(90deg);
+}
+
+.kartu-papan-img.balak {
+  transform: rotate(0deg);
+  margin: 0;
+}
+
+.papan-kosong {
+  margin: 0;
+  padding: 32px 16px;
+  text-align: center;
+  color: #e2e8f0;
+  font-size: 1rem;
+  font-weight: 500;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+}
