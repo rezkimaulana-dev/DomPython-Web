@@ -34,8 +34,10 @@
         {% include "game/partials/papan.html" %}
       </section>
 
-      {% include "game/partials/tangan.html" %} {% if selesai %} {% include
-      "game/partials/hasil.html" %} {% endif %}
+      {% include "game/partials/tangan.html" %}
+        {% if selesai %} 
+          {% include "game/partials/hasil.html" %}
+        {% endif %}
     </main>
   </body>
 </html>
