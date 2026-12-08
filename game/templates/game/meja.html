@@ -35,9 +35,19 @@
       </section>
 
       {% include "game/partials/tangan.html" %}
-        {% if selesai %} 
-          {% include "game/partials/hasil.html" %}
-        {% endif %}
     </main>
+
+    {% if selesai %}
+    <div
+      class="hasil-modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="hasil-judul"
+    >
+      <div class="hasil-modal-dialog">
+        {% include "game/partials/hasil.html" %}
+      </div>
+    </div>
+    {% endif %}
   </body>
 </html>
