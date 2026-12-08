@@ -313,9 +313,10 @@ body {
   position: relative;
   width: min(100%, 500px);
   aspect-ratio: 1 / 1;
-  padding: 1.5rem 1.75rem;
+  padding: 1.35rem 1.5rem;
   border: 12px solid var(--kayu-sedang);
   border-radius: 34px;
+  overflow: hidden;
   background:
     radial-gradient(circle at center, var(--amazon-meja-tengah) 0%, var(--amazon-lumut) 55%, var(--amazon-meja-tepi) 100%);
   box-shadow:
@@ -356,6 +357,9 @@ body {
   position: relative;
   z-index: 1;
   width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
   text-align: center;
 }
 
@@ -363,8 +367,8 @@ body {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0.75rem 1.25rem;
-  margin-bottom: 0.9rem;
+  gap: 0.6rem 1rem;
+  margin-bottom: 0.65rem;
   font-weight: 700;
   color: var(--emas-cerah);
 }
@@ -375,7 +379,7 @@ body {
   border-radius: 999px;
   border: 1px solid rgba(245, 211, 118, 0.38);
   background-color: rgba(7, 25, 17, 0.6);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
 }
 
 .papan-kosong {
@@ -390,12 +394,13 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 0.35rem;
-  row-gap: 0.55rem;
+  gap: 0.25rem;
+  row-gap: 0.35rem;
+  padding: 0.25rem 0;
 }
 
 .kartu-papan-img {
-  width: 42px;
+  width: 30px;
   height: auto;
   display: block;
   border-radius: 4px;
@@ -405,7 +410,7 @@ body {
 /* Kartu non-balak rebahan horizontal, balak berdiri vertikal */
 .kartu-papan-img:not(.balak) {
   transform: rotate(-90deg);
-  margin: 0 20px;
+  margin: -10px 16px;
 }
 
 .kartu-papan-img.terbalik:not(.balak) {
@@ -547,17 +552,21 @@ body {
   .meja-papan {
     width: min(100%, 420px);
     aspect-ratio: 1 / 1;
-    padding: 1.1rem 0.85rem;
+    padding: 1rem 0.85rem;
     border-width: 8px;
     border-radius: 24px;
   }
 
   .kartu-papan-img {
-    width: 32px;
+    width: 24px;
   }
 
   .kartu-papan-img:not(.balak) {
-    margin: 0 16px;
+    margin: -8px 13px;
+  }
+
+  .kartu-papan-img.balak {
+    margin: 0 2px;
   }
 }
 
@@ -594,7 +603,7 @@ body {
   .meja-papan {
     width: 100%;
     aspect-ratio: 1 / 1;
-    padding: 0.85rem 0.55rem;
+    padding: 0.75rem 0.55rem;
     border-width: 6px;
     border-radius: 20px;
   }
@@ -605,11 +614,31 @@ body {
     height: 52px;
   }
 
+  .ujung-papan {
+    margin-bottom: 0.45rem;
+    gap: 0.4rem;
+  }
+
+  .ujung-kiri,
+  .ujung-kanan {
+    padding: 0.14rem 0.5rem;
+    font-size: 0.76rem;
+  }
+
+  .daftar-kartu-papan {
+    gap: 0.2rem;
+    row-gap: 0.25rem;
+  }
+
   .kartu-papan-img {
-    width: 28px;
+    width: 20px;
   }
 
   .kartu-papan-img:not(.balak) {
-    margin: 0 14px;
+    margin: -7px 11px;
+  }
+
+  .kartu-papan-img.balak {
+    margin: 0 2px;
   }
 }
