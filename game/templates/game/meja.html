@@ -8,10 +8,13 @@
     <link rel="stylesheet" href="{% static 'game/css/style.css' %}" />
     <!-- Slot CSS partial (#21-#24) dapat ditambahkan di sini atau di masing-masing partial -->
   </head>
-  <body>
+  <body class="tema-amazon">
     <header class="meja-header">
-      <h1 class="meja-judul">DomPython - Meja Domino</h1>
-      <form method="post" action="{% url 'game_baru' %}">
+      <div class="meja-brand">
+        <h1 class="meja-judul">DomPython - Meja Domino</h1>
+        <span class="meja-subjudul">Edisi Hutan Amazon</span>
+      </div>
+      <form method="post" action="{% url 'game_baru' %}" class="meja-header-aksi">
         {% csrf_token %}
         <button type="submit" class="btn-game-baru">Game Baru</button>
       </form>
@@ -24,9 +27,9 @@
     <main class="meja-main">
       {% include "game/partials/lawan.html" %}
 
-      <div class="meja-oval">
+      <section class="meja-oval meja-papan" aria-label="Area Papan Domino">
         {% include "game/partials/papan.html" %}
-      </div>
+      </section>
 
       {% include "game/partials/tangan.html" %}
 
