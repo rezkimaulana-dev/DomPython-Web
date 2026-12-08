@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DomPython - Meja Domino</title>
     <link rel="stylesheet" href="{% static 'game/css/style.css' %}" />
-    <!-- Slot CSS partial (#21-#24) dapat ditambahkan di sini atau di masing-masing partial -->
   </head>
   <body class="tema-amazon">
     <header class="meja-header">
@@ -14,55 +13,29 @@
         <h1 class="meja-judul">DomPython - Meja Domino</h1>
         <span class="meja-subjudul">Edisi Hutan Amazon</span>
       </div>
-      <form method="post" action="{% url 'game_baru' %}" class="meja-header-aksi">
+      <form
+        method="post"
+        action="{% url 'game_baru' %}"
+        class="meja-header-aksi"
+      >
         {% csrf_token %}
         <button type="submit" class="btn-game-baru">Game Baru</button>
       </form>
     </header>
 
     {% if pesan %}
-      <p class="pesan-alert" role="alert">{{ pesan }}</p>
+    <p class="pesan-alert" role="alert">{{ pesan }}</p>
     {% endif %}
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DomPython - Meja Domino</title>
-  <link rel="stylesheet" href="{% static 'game/css/style.css' %}" />
-</head>
-
-<body>
-  <header class="meja-header">
-    <h1 class="meja-judul">DomPython - Meja Domino</h1>
-    <form method="post" action="{% url 'game_baru' %}">
-      {% csrf_token %}
-      <button type="submit" class="btn-game-baru">Game Baru</button>
-    </form>
-  </header>
-
-  {% if pesan %}
-  <p class="pesan-alert" role="alert">{{ pesan }}</p>
-  {% endif %}
+    <main class="meja-main">
+      {% include "game/partials/lawan.html" %}
 
       <section class="meja-oval meja-papan" aria-label="Area Papan Domino">
         {% include "game/partials/papan.html" %}
       </section>
 
-    <div class="meja-oval">
-      {% include "game/partials/papan.html" %}
-    </div>
-
-    {% include "game/partials/tangan.html" %}
-
-    {% if selesai %}
-    {% include "game/partials/hasil.html" %}
-    {% endif %}
-  </main>
-</body>
-
-      {% if selesai %}
-        {% include "game/partials/hasil.html" %}
-      {% endif %}
+      {% include "game/partials/tangan.html" %} {% if selesai %} {% include
+      "game/partials/hasil.html" %} {% endif %}
     </main>
   </body>
 </html>
