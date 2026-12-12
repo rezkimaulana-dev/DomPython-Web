@@ -64,7 +64,7 @@ def proses_main_kartu(game, indeks, sisi=None):
     else:
         daftar_sisi = aturan.taruh_papan(kartu, game["kiri"], game["kanan"])
         if len(daftar_sisi) == 0:
-            game["pesan"] = f"{_teks_kartu(kartu)} tidak cocok dengan ujung papan!"
+            game["pesan"] = f"kartu tidak cocok dengan ujung papan!"
             return "gagal"
         if len(daftar_sisi) == 2:
             if sisi_bersih not in ("l", "r"):
