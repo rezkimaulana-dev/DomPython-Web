@@ -1,24 +1,8 @@
 from . import aturan, bot, pasang
 
 
-def _teks_kartu(kartu):
-    return f"[{kartu[0]}|{kartu[1]}]"
-
-
-def _teks_langkah(player, kartu, sisi, papan_kosong):
-    if kartu is None:
-        return f"{player} PASS!"
-    teks = f"{player} {_teks_kartu(kartu)}"
-    if papan_kosong:
-        return teks
-    if sisi == "l":
-        return f"{teks} KIRI"
-    return f"{teks} KANAN"
-
-
 def _catat_langkah(game, player, kartu, sisi, papan_kosong):
-    pembuat_teks = getattr(aturan, "teks_langkah", _teks_langkah)
-    aturan.catat(game, pembuat_teks(player, kartu, sisi, papan_kosong))
+    aturan.catat(game, aturan.teks_langkah(player, kartu, sisi, papan_kosong))
 
 
 def _giliran_berikutnya(game, saat_ini):

@@ -1,19 +1,8 @@
-from collections import namedtuple
-
-InfoKartu = namedtuple("InfoKartu", ["file", "balak"])
-
-
 def _salin_kartu(kartu):
     """Salin kartu dengan mempertahankan tipe list atau tuple."""
     if isinstance(kartu, list):
         return [kartu[0], kartu[1]]
     return (kartu[0], kartu[1])
-
-
-def info_kartu(kartu):
-    """Kembalikan nama file PNG (min_max.png) dan status balak (a == b) untuk kartu."""
-    a, b = kartu[0], kartu[1]
-    return InfoKartu(f"{min(a, b)}_{max(a, b)}.png", a == b)
 
 
 def putar_kartu(kartu):

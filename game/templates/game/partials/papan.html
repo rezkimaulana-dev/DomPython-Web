@@ -1,20 +1,24 @@
 {% load static %}
-<link rel="stylesheet" href="{% static 'game/css/papan.css' %}">
+<link rel="stylesheet" href="{% static 'game/css/papan.css' %}" />
 
 <section class="papan-permainan" aria-label="Papan Permainan">
   {% if papan_kartu %}
   <div class="ujung-papan">
-    <span class="ujung-badge ujung-kiri">KIRI: <strong class="ujung-angka">{{ kiri }}</strong></span>
-    <span class="ujung-badge ujung-kanan">KANAN: <strong class="ujung-angka">{{ kanan }}</strong></span>
+    <span class="ujung-badge ujung-kiri"
+      >KIRI: <strong class="ujung-angka">{{ kiri }}</strong></span
+    >
+    <span class="ujung-badge ujung-kanan"
+      >KANAN: <strong class="ujung-angka">{{ kanan }}</strong></span
+    >
   </div>
 
   <div class="daftar-kartu-papan">
     {% for item in papan_kartu %}
     <img
-      src="{% if item.file %}{% static 'game/card/'|add:item.file %}{% else %}{% static item.gambar %}{% endif %}"
+      src="{% static 'game/card/'|add:item.file %}"
       alt="Kartu {{ item.kiri }}|{{ item.kanan }}"
       class="kartu-papan-img{% if item.terbalik %} terbalik{% endif %}{% if item.balak %} balak{% endif %}"
-    >
+    />
     {% endfor %}
   </div>
   {% else %}

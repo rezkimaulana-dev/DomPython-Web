@@ -3,19 +3,6 @@ from .aturan import taruh_papan, teks_langkah, catat
 from .pasang import pasang_kartu
 
 
-def _hapus_kartu_tangan(tangan, kartu):
-    """Hapus kartu dari tangan meski terjadi perbedaan tipe list vs tuple."""
-    if kartu in tangan:
-        tangan.remove(kartu)
-        return
-    target = (kartu[0], kartu[1])
-    target_terbalik = (kartu[1], kartu[0])
-    for item in tangan:
-        if (item[0], item[1]) in (target, target_terbalik):
-            tangan.remove(item)
-            return
-
-
 def cari_pilihan(game, player):
     pilihan = []
     for kartu in game["tangan"][player]:
@@ -65,5 +52,5 @@ def giliran_bot(game, player):
 
     kartu, sisi = terpilih
     pasang_kartu(game, kartu, sisi)
-    _hapus_kartu_tangan(game["tangan"][player], kartu)
+    game["tangan"][player].remove(kartu)
     catat(game, teks_langkah(player, kartu, sisi, papan_kosong))

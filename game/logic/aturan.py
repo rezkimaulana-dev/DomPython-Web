@@ -113,26 +113,3 @@ def catat(game, teks):
     game["riwayat"].append(teks)
     while len(game["riwayat"]) > 4:
         game["riwayat"].pop(0)
-
-
-def buat_game_baru(peserta=None):
-    if peserta is None:
-        peserta = ["Player", "CPU1", "CPU2", "CPU3"]
-    else:
-        peserta = list(peserta)
-
-    dek = buat_dek([])
-    tangan = bagi_kartu(peserta, dek, {})
-
-    return {
-        "peserta": peserta,
-        "tangan": tangan,
-        "papan": [],
-        "ujung_kiri": None,
-        "ujung_kanan": None,
-        "giliran": peserta[0],
-        "riwayat": [],
-        "selesai": False,
-        "poin": {p: 0 for p in peserta},
-        "pemenang": None,
-    }
